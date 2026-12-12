@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+const API_URL = "https://beers-api.edu.ironhack.com/beers";
 
 function AddBeerPage() {
   // State variables to store the values of the form inputs. You can leave these as they are.
@@ -21,6 +24,24 @@ function AddBeerPage() {
   const handleAttenuationLevel = (e) => setAttenuationLevel(e.target.value);
   const handleContributedBy = (e) => setContributedBy(e.target.value);
 
+  const navigate = useNavigate();
+
+  const handleSubmit = (e)=> {e.preventDefault()
+    const newBeer = {
+      name,
+      tagline,
+      description,
+      image_url:imageUrl,
+      first_brewed:firstBrewed,
+      brewers_tips:brewersTips,
+      attenuation_level:+attenuationLevel,
+      contributed_by:contributedBy,
+    };
+    axios
+    .post(`${API_URL}/new`,newBeer)
+    .then(()=>navigate("/beers"))
+    .catch((err)=>console.log(err));
+  };
 
 
   // TASK:
@@ -34,7 +55,7 @@ function AddBeerPage() {
   return (
     <>
       <div className="d-inline-flex flex-column w-100 p-4">
-        <form>
+        <form onSubmit={handleSubmit}>
           <label>Name</label>
           <input
             className="form-control mb-4"
