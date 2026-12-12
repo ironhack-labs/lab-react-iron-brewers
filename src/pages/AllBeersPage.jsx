@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import axios from "axios" ;
 import Search from "../components/Search";
 
-const api="https://beers-api.edu.ironhack.com/beers"
+const API_URL="https://beers-api.edu.ironhack.com/beers"
 
 
 function AllBeersPage() {
@@ -11,7 +11,7 @@ function AllBeersPage() {
   const [beers, setBeers] = useState([]);
   useEffect(()=>{
     axios
-    .get(api)
+    .get(API_URL)
     .then((response)=>setBeers(response.data))
     .catch((err)=>console.log(err));
 

@@ -10,7 +10,7 @@ function BeerDetailsPage() {
   const { beerId } = useParams();
   useEffect( () => {
     axios
-      .get( `${ API_URL }/${ beerId }` )
+      .get( `${API_URL}/${ beerId }` )
       .then( ( response ) => setBeer( response.data ) )
       .catch( ( err ) => console.log( err ) )
   }, [beerId] );
