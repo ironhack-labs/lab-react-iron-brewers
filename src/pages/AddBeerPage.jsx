@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { postBeer } from "../api/beers";
+import { useNavigate } from "react-router-dom";
 
 function AddBeerPage() {
   // State variables to store the values of the form inputs. You can leave these as they are.
@@ -22,7 +23,7 @@ function AddBeerPage() {
   const handleAttenuationLevel = (e) => setAttenuationLevel(e.target.value);
   const handleContributedBy = (e) => setContributedBy(e.target.value);
 
-
+  const navigate = useNavigate()
 
   const newBeer = {
     name: name,
@@ -35,11 +36,16 @@ function AddBeerPage() {
     contributed_by: contributedBy,
   }
 
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    postBeer(newBeer).then(() => navigate("/"))
+  }
+
   // Structure and the content of the page showing the form for adding a new beer. You can leave this as it is.
   return (
     <>
       <div className="d-inline-flex flex-column w-100 p-4">
-        <form onSubmit={() => postBeer(newBeer)}>
+        <form onSubmit={handleSubmit}>
           <label>Name</label>
           <input
             className="form-control mb-4"
